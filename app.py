@@ -31,6 +31,11 @@ st.markdown(
     .stButton button, [data-testid="stFormSubmitButton"] button {
         min-height:3rem; font-size:1.05rem; font-weight:700;
     }
+    @media (max-width: 640px) {
+        [data-testid="stSidebar"] [role="radiogroup"] label {
+            min-height:44px; width:100%; display:flex; align-items:center;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
