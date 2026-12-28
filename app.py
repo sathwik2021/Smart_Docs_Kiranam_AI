@@ -196,7 +196,11 @@ def page_inventory() -> None:
             unit = st.selectbox("Unit", ["kg", "piece", "litre"])
             price = st.number_input("Price (₹)", min_value=0.0, step=1.0, format="%.2f")
             target = st.number_input("Target stock", min_value=0.0, step=1.0, format="%.3f")
-            loose = st.checkbox("Sold loose (decimal quantity)", value=(unit == "kg"))
+            loose = st.checkbox(
+                "Sold loose (decimal quantity)",
+                value=False,
+                help="Tick only for items sold by weight",
+            )
             opening = st.number_input("Opening stock", min_value=0.0, step=1.0, format="%.3f")
             submitted = st.form_submit_button("Save product")
         if submitted:
@@ -244,7 +248,7 @@ def page_checkout() -> None:
                 "Quantity (simulated scale for loose goods)",
                 min_value=0.001,
                 value=1.0,
-                step=0.05,
+                step=1.0,
                 format="%.3f",
                 key="barcode_qty",
                 help="Type the weight or count. This does not read a scale.",
